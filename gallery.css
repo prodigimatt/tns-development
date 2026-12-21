@@ -65,3 +65,10 @@ h1{font-size:11vw;margin:16px auto}
 .credit{margin-top:20px}
 nav,.toolbar,.viewer-actions{font-size:13px}
 }
+header{position:relative}
+.cover{display:grid;overflow:hidden}
+.cover img{grid-area:1/1;opacity:0;transition:opacity .75s ease;min-width:0}
+.cover img.active{opacity:1}
+#rotation{position:absolute;right:16px;bottom:16px;background:#000b;border:1px solid #ffffff66;border-radius:24px;padding:9px 16px;font-size:14px;font-variant-numeric:tabular-nums;white-space:pre}
+@media(max-width:700px){.cover{grid-template-rows:100%}.cover img{min-height:0}#rotation{bottom:auto;top:16px}}
+@media(prefers-reduced-motion:reduce){.cover img{transition:none}}

@@ -80,6 +80,7 @@ function showPhoto(position) {
 function openPhoto(position) {
   showPhoto(position);
   viewer.showModal();
+  viewer.dispatchEvent(new Event("galleryopen"));
 }
 
 get('all').onclick = () => { favoritesOnly = false; render(); };
@@ -128,16 +129,47 @@ viewer.addEventListener('keydown', (event) => {
 
 if (photos.length) {
   const cover = get('cover');
-  const image = cover.querySelector('img');
-  image.src = photos[0].preview;
-  image.alt = photos[0].alt;
+  const picks = ['0387','0557','0711','0817','0581'].map(
+    number => photos.findIndex(photo => photo.id === '_PMD' + number + '.jpg')
+  );
+  let slide = 0;
+  const frames = picks.map((position, i) => {
+    const frame = new Image();
+    frame.src = photos[position].preview;
+    frame.alt = photos[position].alt;
+    frame.classList.toggle('active', i === 0);
+    return frame;
+  });
+  cover.replaceChildren(...frames);
   cover.hidden = false;
+  const rotation = get('rotation');
+  rotation.hidden = false;
+  let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let timer;
+  function refreshCover() {
+    clearTimeout(timer);
+    rotation.textContent = (playing ? 'Pause' : 'Play') + '  ·  ' + (slide + 1) + ' / ' + picks.length;
+    cover.setAttribute('aria-label', 'Open ' + frames[slide].alt);
+    if (playing && !viewer.open && !document.hidden) {
+      timer = setTimeout(() => {
+        frames[slide].classList.remove('active');
+        slide = (slide + 1) % frames.length;
+        frames[slide].classList.add('active');
+        refreshCover();
+      }, 4500);
+    }
+  }
+  rotation.onclick = () => { playing = !playing; refreshCover(); };
+  document.addEventListener('visibilitychange', refreshCover);
+  viewer.addEventListener('close', refreshCover);
+  viewer.addEventListener('galleryopen', refreshCover);
+  refreshCover();
   cover.onclick = () => {
     if (favoritesOnly) {
       favoritesOnly = false;
       render();
     }
-    openPhoto(0);
+    openPhoto(picks[slide]);
   };
   get('count').textContent = `${photos.length} photographs`;
   get('count').hidden = false;
