@@ -142,13 +142,10 @@ if (photos.length) {
   });
   cover.replaceChildren(...frames);
   cover.hidden = false;
-  const rotation = get('rotation');
-  rotation.hidden = false;
-  let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   let timer;
   function refreshCover() {
     clearTimeout(timer);
-    rotation.textContent = (playing ? 'Pause' : 'Play') + '  ·  ' + (slide + 1) + ' / ' + picks.length;
     cover.setAttribute('aria-label', 'Open ' + frames[slide].alt);
     if (playing && !viewer.open && !document.hidden) {
       timer = setTimeout(() => {
@@ -159,7 +156,6 @@ if (photos.length) {
       }, 4500);
     }
   }
-  rotation.onclick = () => { playing = !playing; refreshCover(); };
   document.addEventListener('visibilitychange', refreshCover);
   viewer.addEventListener('close', refreshCover);
   viewer.addEventListener('galleryopen', refreshCover);
