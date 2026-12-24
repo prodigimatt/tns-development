@@ -79,6 +79,7 @@ function showPhoto(position) {
 
 function openPhoto(position) {
   showPhoto(position);
+  document.querySelector('#story video').pause();
   viewer.showModal();
   viewer.dispatchEvent(new Event("galleryopen"));
 }

@@ -71,3 +71,8 @@ header{position:relative}
 .cover img.active{opacity:1}
 @media(max-width:700px){.cover{grid-template-rows:100%}.cover img{min-height:0}}
 @media(prefers-reduced-motion:reduce){.cover img{transition:none}}
+
+.reel { text-align: center; padding: 32px 4vw; background: #090909; }
+.reel h2 { margin: 0 0 18px; }
+.reel video { display: block; width: min(100%, 42vh, 480px); height: auto; margin: auto; background: black; }
+.reel a { display: inline-block; padding: 15px 12px 0; font-size: 14px; text-underline-offset: 4px; }

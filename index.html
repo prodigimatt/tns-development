@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101010">
 <title>TNS Development · Prodigi Visuals</title>
-<link rel="stylesheet" href="gallery.css?v=3">
-<script defer src="photos.js?v=2"></script><script defer src="gallery.js?v=3"></script>
+<link rel="stylesheet" href="gallery.css?v=4">
+<script defer src="photos.js?v=2"></script><script defer src="gallery.js?v=4"></script>
 </head>
 <body>
 <header>
@@ -16,6 +16,11 @@
   <p id="count" hidden></p>
   </div><button id="cover" class="cover" type="button" aria-label="Open cover photograph" hidden><img alt=""></button>
 </header>
+<section class="reel" id="story" aria-labelledby="story-title">
+  <h2 id="story-title">TNS Story Reel</h2>
+  <video controls playsinline preload="none" poster="story.jpg" width="1080" height="1920" src="story.mp4" aria-labelledby="story-title"></video>
+  <a href="story.mp4" download="TNS Story Reel.mp4">Download video ↓</a>
+</section>
 <nav aria-label="Gallery filters" hidden>
   <button id="all" type="button" aria-pressed="true">All</button>
   <button id="favorites" type="button" aria-pressed="false">♡ Favorites</button>
