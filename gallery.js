@@ -1,3 +1,8 @@
+const films = document.querySelectorAll('.films video');
+function pauseFilms(except) {
+  films.forEach(video => { if (video !== except) video.pause(); });
+}
+films.forEach(video => video.addEventListener('play', () => pauseFilms(video)));
 
 const get = (id) => document.getElementById(id);
 const gallery = get('photos');
@@ -79,7 +84,7 @@ function showPhoto(position) {
 
 function openPhoto(position) {
   showPhoto(position);
-  document.querySelector('#story video').pause();
+  pauseFilms();
   viewer.showModal();
   viewer.dispatchEvent(new Event("galleryopen"));
 }
